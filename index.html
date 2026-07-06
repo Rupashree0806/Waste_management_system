@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Recycling Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="screen active" id="screen-landing">
+            <div class="landing-content">
+                <div class="logo">RECYCLE</div>
+                <h1>Smart Recycling</h1>
+                <div class="problem-statement">
+                    <p>Waste segregation is confusing.</p>
+                    <p>Recycling is inconvenient.</p>
+                    <p>Impact is invisible.</p>
+                </div>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="goToScreen('onboarding')">Get Started</button>
+                    <button class="btn btn-secondary" onclick="goToScreen('learn')">Learn How Recycling Works</button>
+                </div>
+                <div style="margin-top: 30px;">
+                    <a href="#" onclick="goToScreen('partner-login'); return false;" style="color: white; text-decoration: underline; font-size: 14px;">Partner Login →</a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="screen" id="screen-onboarding">
+            <div class="onboarding-content">
+                <h2>Welcome</h2>
+                <p>Let's get you started</p>
+                
+                <button class="btn btn-primary btn-large" onclick="setGuestMode()">
+                    Continue as Guest
+                </button>
+                
+                <div class="divider">OR</div>
+                
+                <div class="form-group">
+                    <input type="text" id="userName" placeholder="Your Name (required)" required>
+                    <input type="email" id="userEmail" placeholder="Email (required)" required>
+                    <button class="btn btn-secondary" onclick="completeOnboarding()">Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-dashboard">
+            <div class="dashboard-header">
+                <h2 id="userGreeting">Welcome!</h2>
+                <div class="banner">You have recycled <span id="recycledCount">2</span> items so far</div>
+            </div>
+            
+            <div class="action-cards">
+                <div class="action-card" onclick="goToScreen('schedule')">
+                    <div class="card-icon-text">SCHEDULE</div>
+                    <h3>Schedule & Pack</h3>
+                    <p>Request pickup for your waste</p>
+                </div>
+                
+                <div class="action-card" onclick="goToScreen('learn')">
+                    <div class="card-icon-text">LEARN</div>
+                    <h3>Learn Recycling</h3>
+                    <p>Understand waste categories</p>
+                </div>
+                
+                <div class="action-card" onclick="goToScreen('impact')">
+                    <div class="card-icon-text">IMPACT</div>
+                    <h3>Impact Dashboard</h3>
+                    <p>See your environmental impact</p>
+                </div>
+            </div>
+
+            <div class="quick-action">
+                <button class="btn btn-outline" onclick="goToScreen('identify')">
+                    Quick: Identify Waste Item
+                </button>
+            </div>
+
+            <div class="partner-link">
+                <a href="#" onclick="goToScreen('partner'); return false;">View Partner Dashboard →</a>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-learn">
+            <button class="back-btn" onclick="goToScreen('dashboard')">← Back</button>
+            <div class="learn-header">
+                <h2>Learn Recycling</h2>
+                <p>Select a waste category to learn more</p>
+            </div>
+            
+            <div class="category-grid">
+                <div class="category-card" onclick="showCategory('wet')">
+                    <div class="category-icon">💧</div>
+                    <h3>Wet Waste</h3>
+                    <p>Organic & food waste</p>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('dry')">
+                    <div class="category-icon">📦</div>
+                    <h3>Dry Waste</h3>
+                    <p>Recyclable materials</p>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('ewaste')">
+                    <div class="category-icon">💻</div>
+                    <h3>E-Waste</h3>
+                    <p>Electronic devices</p>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('hazardous')">
+                    <div class="category-icon">⚠️</div>
+                    <h3>Hazardous</h3>
+                    <p>Dangerous materials</p>
+                </div>
+            </div>
+
+            <div class="learning-section">
+                <h3>📚 Learn About Recycling</h3>
+                <p>Educational information about each waste category</p>
+                
+                <div class="quiz-cta">
+                    <button class="btn btn-primary" onclick="goToScreen('quiz')">
+                        Take Recycling Quiz and Earn Rewards
+                    </button>
+                    <p style="margin-top: 10px; color: #667eea; font-weight: 600;">Test your knowledge and earn badges</p>
+                </div>
+                
+                <div class="learning-grid">
+                    <div class="learning-card" onclick="showLearning('wet')">
+                        <div class="learning-icon">💧</div>
+                        <h4>Wet Waste</h4>
+                        <p>Click to learn more</p>
+                    </div>
+                    <div class="learning-card" onclick="showLearning('dry')">
+                        <div class="learning-icon">📦</div>
+                        <h4>Dry Waste</h4>
+                        <p>Click to learn more</p>
+                    </div>
+                    <div class="learning-card" onclick="showLearning('ewaste')">
+                        <div class="learning-icon">💻</div>
+                        <h4>E-Waste</h4>
+                        <p>Click to learn more</p>
+                    </div>
+                    <div class="learning-card" onclick="showLearning('hazardous')">
+                        <div class="learning-icon">⚠️</div>
+                        <h4>Hazardous</h4>
+                        <p>Click to learn more</p>
+                    </div>
+                </div>
+                
+                <div class="learning-content" id="learningContent" style="display: none;">
+                    <button class="close-learning" onclick="closeLearning()">✕ Close</button>
+                    <h3 id="learningTitle"></h3>
+                    <div id="learningText"></div>
+                </div>
+            </div>
+
+            <div class="category-details" id="categoryContent" style="display: none;">
+                <h3 id="categoryTitle"></h3>
+                <p id="categoryDesc"></p>
+                <div class="items-section">
+                    <h4>✓ What belongs here:</h4>
+                    <div id="itemsList"></div>
+                </div>
+                <div class="not-mix">
+                    <h4>❌ What NOT to mix:</h4>
+                    <p>Keep items from other categories separate</p>
+                </div>
+                <button class="btn btn-primary" onclick="goToScreen('schedule')">
+                    Schedule Pickup for This Category
+                </button>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-identify">
+            <button class="back-btn" onclick="goToScreen('dashboard')">← Back</button>
+            <div class="identify-header">
+                <h2>Identify Waste Item</h2>
+                <p>Not sure which category? Let us help!</p>
+            </div>
+            
+            <div class="identify-form">
+                <input type="text" id="wasteInput" placeholder="e.g., Plastic bottle, Old phone, Banana peel...">
+                <button class="btn btn-primary" onclick="identifyWaste()">Identify Waste Type</button>
+            </div>
+
+            <div class="result-box" id="resultBox">
+                <h3 id="resultCategory"></h3>
+                <div id="resultDetails"></div>
+                <button class="btn btn-primary" onclick="goToScreen('schedule')">
+                    Schedule Pickup for This Item
+                </button>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-schedule">
+            <button class="back-btn" onclick="goToScreen('dashboard')">← Back</button>
+            <div class="schedule-header">
+                <h2>Schedule & Pack</h2>
+                <p>Select multiple waste categories for pickup</p>
+            </div>
+            
+            <div class="schedule-form">
+                <div class="form-group">
+                    <label>Select Waste Categories (Multiple Selection)</label>
+                    <div class="waste-checkboxes">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="wasteType" value="Wet Waste" onchange="updatePackingTips()">
+                            <span><span class="icon-badge icon-wet">W</span> Wet Waste</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="wasteType" value="Dry Waste" onchange="updatePackingTips()">
+                            <span><span class="icon-badge icon-dry">D</span> Dry Waste</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="wasteType" value="E-Waste" onchange="updatePackingTips()">
+                            <span><span class="icon-badge icon-ewaste">E</span> E-Waste</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="wasteType" value="Hazardous" onchange="updatePackingTips()">
+                            <span><span class="icon-badge icon-hazard">H</span> Hazardous</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="packing-tips" id="packingTips">
+                    <h4>Packing Instructions:</h4>
+                    <div id="packingTipsContent">
+                        <p>Select waste categories to see packing instructions</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Pickup Date</label>
+                    <input type="date" id="pickupDate">
+                </div>
+
+                <button class="btn btn-primary btn-large" onclick="submitPickup()">
+                    Submit Pickup Request
+                </button>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-impact">
+            <button class="back-btn" onclick="goToScreen('dashboard')">← Back</button>
+            <div class="impact-header">
+                <h2>Your Impact Dashboard</h2>
+                <p>See how you're making a difference!</p>
+            </div>
+            
+            <div class="impact-stats">
+                <div class="stat-card">
+                    <div class="stat-icon-text">ITEMS</div>
+                    <div class="stat-value" id="totalItems">12</div>
+                    <div class="stat-label">Items Recycled</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon-text">WEIGHT</div>
+                    <div class="stat-value" id="totalWeight">8.5</div>
+                    <div class="stat-label">Kg Recycled</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon-text">CO2</div>
+                    <div class="stat-value" id="co2Saved">15.2</div>
+                    <div class="stat-label">Kg CO₂ Saved</div>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <h3>Your Progress</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 40%"></div>
+                </div>
+                <p>40% towards your monthly goal of 30 items</p>
+            </div>
+
+            <div class="motivation-message">
+                <h3>Did your action matter?</h3>
+                <p>Absolutely! You've prevented 15.2 kg of CO₂ from entering the atmosphere. That's equivalent to planting 3 trees!</p>
+            </div>
+
+            <div class="repeat-actions">
+                <button class="btn btn-primary" onclick="goToScreen('identify')">
+                    Recycle Another Item
+                </button>
+                <button class="btn btn-secondary" onclick="goToScreen('learn')">
+                    Learn More About Recycling
+                </button>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-partner-login">
+            <div class="onboarding-content">
+                <h2>Partner Login</h2>
+                <p>Recycling Partner Access</p>
+                
+                <div class="form-group">
+                    <input type="text" id="partnerUsername" placeholder="Partner ID">
+                    <input type="password" id="partnerPassword" placeholder="Password">
+                    <button class="btn btn-primary btn-large" onclick="partnerLogin()">Login</button>
+                </div>
+                
+                <div class="divider">Demo Credentials</div>
+                
+                <div style="background: #e8f5e9; padding: 15px; border-radius: 10px; text-align: left;">
+                    <p style="margin: 5px 0; color: #2c3e50;"><strong>ID:</strong> partner1 | <strong>Pass:</strong> demo123</p>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <a href="#" onclick="goToScreen('landing'); return false;" style="color: #11998e; text-decoration: underline;">← Back</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-partner">
+            <div class="partner-header">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div>
+                        <h2>Partner Dashboard</h2>
+                        <p id="partnerWelcome">Welcome!</p>
+                    </div>
+                    <button class="btn btn-outline btn-small" onclick="partnerLogout()">Logout</button>
+                </div>
+            </div>
+            
+            <div class="pickup-requests" id="partnerRequestsContainer"></div>
+
+            <div class="partner-note" id="partnerEmptyMsg" style="display: none;">
+                <p>No pickup requests yet.</p>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-quiz">
+            <button class="back-btn" onclick="goToScreen('learn')">Back</button>
+            <div class="quiz-header">
+                <h2>Recycling Knowledge Quiz</h2>
+                <p>Test your recycling knowledge and earn rewards</p>
+                <div class="quiz-progress">
+                    <span id="quizScore">Score: 0</span>
+                    <span id="quizQuestion">Question 1/5</span>
+                </div>
+            </div>
+            
+            <div class="quiz-container" id="quizContainer">
+                <div class="question-box">
+                    <h3 id="questionText"></h3>
+                    <div class="options" id="optionsContainer"></div>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult" style="display: none;">
+                <h2 id="resultTitle"></h2>
+                <div class="reward-badge" id="rewardBadge"></div>
+                <p id="resultMessage"></p>
+                <div class="result-stats">
+                    <div class="stat">Score: <span id="finalScore"></span>/5</div>
+                    <div class="stat">Accuracy: <span id="accuracy"></span>%</div>
+                </div>
+                <div class="result-actions">
+                    <button class="btn btn-primary" onclick="restartQuiz()">Retake Quiz</button>
+                    <button class="btn btn-secondary" onclick="goToScreen('learn')">Back to Learning</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

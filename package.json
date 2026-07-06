@@ -1,0 +1,27 @@
+{
+  "name": "kanam2-smart-recycling",
+  "version": "1.0.0",
+  "description": "Smart Recycling Management Web App - Complete user experience flow for waste management and recycling",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "open": "start index.html"
+  },
+  "keywords": [
+    "recycling",
+    "waste-management",
+    "sustainability",
+    "environment",
+    "hackathon"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
